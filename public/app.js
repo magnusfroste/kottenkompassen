@@ -361,6 +361,9 @@
     ctx.restore();
   }
 
+  var KOTTEN_BILD = new Image();
+  KOTTEN_BILD.src = 'kotten/hej-utan.svg';
+
   function ritaKotten(cx, cy, ang) {
     ctx.save();
     ctx.translate(cx, cy);
@@ -383,42 +386,13 @@
     ctx.lineTo(-B, -L * 0.18);
     ctx.closePath();
     ctx.fill(); ctx.stroke();
-    // kroppen: kotten
-    var rx = s * 0.25, ry = s * 0.27;
-    ctx.fillStyle = '#8a5a3b';
-    ctx.beginPath(); ctx.ellipse(0, -s * 0.02, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
-    // fjäll
-    ctx.strokeStyle = 'rgba(255,255,255,.22)';
-    ctx.lineWidth = Math.max(1, s * 0.014);
-    for (var rad = -2; rad <= 2; rad++) {
-      var yy = -s * 0.02 + rad * ry * 0.34;
-      var half = Math.sqrt(Math.max(0, 1 - Math.pow(rad * 0.34, 2))) * rx;
-      for (var k = -1; k <= 1; k++) {
-        ctx.beginPath();
-        ctx.arc(k * half * 0.5, yy, half * 0.26, 0.25 * Math.PI, 0.75 * Math.PI);
-        ctx.stroke();
-      }
-    }
-    // ansikte
-    var fy = -ry * 0.28;
-    ctx.fillStyle = '#c89a6d';
-    ctx.beginPath(); ctx.ellipse(0, fy, rx * 0.72, ry * 0.5, 0, 0, Math.PI * 2); ctx.fill();
-    // ögon
-    var eo = rx * 0.32, er = rx * 0.2;
-    [-1, 1].forEach(function (sid) {
-      ctx.fillStyle = '#fffaf2';
-      ctx.beginPath(); ctx.arc(sid * eo, fy - ry * 0.1, er, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#2f231a';
-      ctx.beginPath(); ctx.arc(sid * eo, fy - ry * 0.16, er * 0.52, 0, Math.PI * 2); ctx.fill();
-    });
-    // leende
-    ctx.strokeStyle = '#6f4526';
-    ctx.lineWidth = Math.max(1.4, s * 0.02);
-    ctx.beginPath(); ctx.arc(0, fy + ry * 0.14, rx * 0.24, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-    // liten tofs
-    ctx.fillStyle = '#6f4526';
-    ctx.beginPath(); ctx.ellipse(0, -ry * 1.02, rx * 0.16, ry * 0.12, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
+    // kroppen: Skolappars officiella Kotten (kotten/hej-utan.svg), alltid upprätt –
+    // pilen under henne visar åt vilket håll hon går
+    if (KOTTEN_BILD.complete && KOTTEN_BILD.naturalWidth) {
+      var k = s * 0.66;
+      ctx.drawImage(KOTTEN_BILD, cx - k / 2, cy - k * 0.56, k, k);
+    }
   }
 
   function rita() {
